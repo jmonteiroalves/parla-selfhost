@@ -216,6 +216,8 @@ class TestPainel:
         assert resposta.headers["referrer-policy"] == "no-referrer"
         assert "default-src 'self'" in resposta.headers["content-security-policy"]
         assert "frame-ancestors 'none'" in resposta.headers["content-security-policy"]
+        assert "max-age=31536000" in resposta.headers["strict-transport-security"]
+        assert resposta.headers["x-robots-tag"] == "noindex, nofollow"
 
     def test_raiz_leva_ao_painel(self, client):
         resposta = client.get("/", follow_redirects=False)

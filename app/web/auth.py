@@ -27,13 +27,16 @@ def senha_configurada(settings: Settings) -> bool:
 
 
 def verificar_senha(settings: Settings, senha: str) -> bool:
-    """Compara a senha em tempo constante, sem revelar o tamanho correto."""
+    """Compara a senha em tempo constante, sem revelar o tamanho correto.
+
+    As duas entradas passam por SHA-256 antes da comparação: o tempo não
+    depende do tamanho da senha digitada nem da senha guardada.
+    """
     if not senha_configurada(settings):
         return False
-    return secrets.compare_digest(
-        (senha or "").encode("utf-8"),
-        settings.panel_password.encode("utf-8"),
-    )
+    digitada = hashlib.sha256((senha or "").encode("utf-8")).digest()
+    guardada = hashlib.sha256(settings.panel_password.encode("utf-8")).digest()
+    return secrets.compare_digest(digitada, guardada)
 
 
 def _chave_assinatura(settings: Settings) -> bytes:
