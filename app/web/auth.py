@@ -40,10 +40,15 @@ def verificar_senha(settings: Settings, senha: str) -> bool:
 
 
 def _chave_assinatura(settings: Settings) -> bytes:
-    """Usa o segredo de sessão; sem ele, deriva da senha (modo local)."""
-    if settings.panel_session_secret:
-        return settings.panel_session_secret.encode("utf-8")
+    """Deriva a chave da senha e do segredo de sessão.
+
+    Trocar a senha (ou o segredo) invalida imediatamente os cookies antigos.
+    """
     base = f"parla-painel-sessao:{settings.panel_password}".encode()
+    if settings.panel_session_secret:
+        return hmac.new(
+            settings.panel_session_secret.encode("utf-8"), base, hashlib.sha256
+        ).digest()
     return hashlib.sha256(base).digest()
 
 

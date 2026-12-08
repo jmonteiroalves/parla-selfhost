@@ -50,7 +50,7 @@ def create_app() -> FastAPI:
     """Factory da aplicação FastAPI."""
     app = FastAPI(
         title="Parla Selfhost",
-        description="Bot Telegram para controle financeiro pessoal via GCP",
+        description="Bot Telegram e painel pessoal de finanças via GCP",
         version="1.1.0",
         lifespan=lifespan,
         docs_url=None,

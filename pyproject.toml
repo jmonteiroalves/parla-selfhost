@@ -1,6 +1,6 @@
 [project]
 name = "parla-selfhost"
-version = "1.0.0"
+version = "1.1.0"
 description = "Bot pessoal de finanças no Telegram, single-user, na Google Cloud"
 requires-python = ">=3.12"
 dependencies = [

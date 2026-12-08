@@ -41,10 +41,11 @@ O acesso usa **senha pessoal + cookie de sessão assinado**, sem banco de sessã
    desativado e mostra “Painel ainda não ativado”; o bot continua funcionando.
 4. Após o login, o serviço grava um cookie `HttpOnly`, `SameSite=Lax`, `Secure`
    quando a conexão é HTTPS, com validade padrão de 30 dias.
-5. O cookie contém versão, data de emissão e uma assinatura HMAC-SHA256 feita com
-   `PANEL_SESSION_SECRET`. Sem esse segredo, ninguém consegue forjar a sessão.
+5. O cookie contém versão, data de emissão e uma assinatura HMAC-SHA256 derivada
+   da senha e de `PANEL_SESSION_SECRET`. Sem esses valores, ninguém consegue
+   forjar a sessão.
 6. A assinatura e a idade são validadas a cada acesso. Sessões expiradas voltam
-   para a tela de senha.
+   para a tela de senha. Trocar a senha ou o segredo invalida os cookies antigos.
 7. Após 5 tentativas erradas em 10 minutos, a origem recebe “Muitas tentativas” e
    precisa esperar. O limite é em memória, por instância; com `max-instances=3`
    ele continua tornando a força bruta inviável para uma senha forte.
@@ -122,9 +123,9 @@ expirar, pede a senha novamente.
 
 1. Crie uma nova versão do secret com a senha nova, sem mostrá-la no chat.
 2. Atualize o Cloud Run para carregar `panel-password:latest`.
-3. Se quiser encerrar todas as sessões antigas, crie também uma nova versão de
-   `panel-session-secret` e atualize o serviço. Todos os aparelhos voltam para a
-   tela de senha.
+3. A troca da senha já encerra todas as sessões antigas. Se quiser reforçar,
+   crie também uma nova versão de `panel-session-secret` e atualize o serviço.
+   Todos os aparelhos voltam para a tela de senha.
 
 Não existe “esqueci minha senha” por e-mail: o painel é single-user e não tem
 cadastro. A recuperação é feita pelo Secret Manager, com o agente de IA guiando

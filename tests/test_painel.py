@@ -174,6 +174,14 @@ class TestAcesso:
         resposta = client.get("/painel")
         assert "Sua senha pessoal" in resposta.text
 
+    def test_trocar_senha_invalida_sessoes_antigas(self, client):
+        _entrar(client)
+        assert "Almoço" in client.get("/painel").text
+        client.app.state.settings.panel_password = "outra-senha-forte-456"
+        resposta = client.get("/painel")
+        assert "Sua senha pessoal" in resposta.text
+        assert "Almoço" not in resposta.text
+
     def test_sair_apaga_cookie(self, client):
         _entrar(client)
         resposta = client.post("/painel/sair", follow_redirects=False)
@@ -231,6 +239,15 @@ class TestPainel:
 
 
 class TestPwa:
+    def test_metatags_de_aplicativo(self, client):
+        html = client.get("/painel").text
+        assert 'rel="manifest"' in html
+        assert 'name="theme-color"' in html
+        assert 'name="mobile-web-app-capable"' in html
+        assert 'name="apple-mobile-web-app-capable"' in html
+        assert 'name="apple-mobile-web-app-title"' in html
+        assert 'rel="apple-touch-icon"' in html
+
     def test_manifest(self, client):
         resposta = client.get("/manifest.webmanifest")
         assert resposta.status_code == 200
@@ -254,6 +271,7 @@ class TestPwa:
     @pytest.mark.parametrize(
         "arquivo",
         [
+            "/static/favicon-32.png",
             "/static/icon-192.png",
             "/static/icon-512.png",
             "/static/icon-maskable-512.png",

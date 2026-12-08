@@ -93,7 +93,7 @@ documentação.
 3. Peça para tocar em **Começar** ou **Iniciar** e confirmar que o bot respondeu.
 4. Peça para **fixar a conversa no topo**:
    - Android: toque e segure a conversa na lista e escolha **Fixar**.
-   - iPhone: deslize a conversa para a direita e toque no alfinete.
+   - iPhone: deslize a conversa para a esquerda e toque em Fixar.
 5. Peça para enviar o primeiro gasto de teste, exatamente:
    **“Gastei R$ 25 no almoço”**.
 6. Confirme que o bot respondeu com o lançamento. Depois peça **`/resumo`** e

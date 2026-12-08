@@ -159,9 +159,9 @@ printf '%s' "$PANEL_PASSWORD" | gcloud secrets versions add panel-password \
 unset PANEL_PASSWORD
 ```
 
-Depois atualize o Cloud Run para carregar a versão nova. A troca invalida as
-sessões antigas quando o segredo de sessão também muda; se só a senha mudar, as
-sessões abertas continuam válidas até expirarem.
+Depois atualize o Cloud Run para carregar a versão nova. A troca da senha já
+invalida todas as sessões antigas; se quiser reforçar, rotacione também o
+`panel-session-secret`.
 
 ## Etapa 5 — Service account e deploy
 
@@ -246,7 +246,7 @@ Telegram responde `Unauthorized`.
 Se a IA falhar, veja `docs/troubleshooting.md`. O endpoint do modelo precisa ser
 `global`; `us-central1` pode retornar 404 para o Gemini 3.1 Flash-Lite.
 
-## Etapa 8 — Tour de Configuração e Uso (obrigatório)
+## Etapa 8 — Tour de Configuração e Uso (obrigatório, 100% guiado para leigos)
 
 Esta etapa é **obrigatória** e é a última antes de encerrar a instalação. Ela é
 100% guiada, para uma pessoa sem conhecimento técnico. Não entregue apenas um
@@ -276,7 +276,7 @@ link de documentação e não pule nenhuma parte.
 3. Peça para tocar em **Começar** ou **Iniciar** e confirmar que o bot respondeu.
 4. Peça para **fixar a conversa no topo**:
    - Android: toque e segure a conversa na lista e escolha **Fixar**.
-   - iPhone: deslize a conversa para a direita e toque no alfinete.
+   - iPhone: deslize a conversa para a esquerda e toque em Fixar.
 5. Peça para enviar o primeiro gasto de teste, exatamente:
    **“Gastei R$ 25 no almoço”**.
 6. Confirme que o bot respondeu com o lançamento. Depois peça **`/resumo`** e

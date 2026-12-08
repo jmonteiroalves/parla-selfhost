@@ -107,6 +107,7 @@ def _cabecalho(titulo: str) -> str:
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Parla">
 <meta name="application-name" content="Parla">
+<meta name="format-detection" content="telephone=no">
 <title>{_e(titulo)}</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png">

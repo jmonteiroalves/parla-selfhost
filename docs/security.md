@@ -28,8 +28,8 @@ dados nesse caso. O painel não tem cadastro: sem a senha, a única tela possív
   2. atualize o Cloud Run;
   3. rode `setWebhook` novamente (a rotação invalida o webhook anterior).
 - Para trocar a senha do painel, crie uma nova versão de `panel-password` e
-  atualize o Cloud Run. Para encerrar todas as sessões, rotacione também
-  `panel-session-secret`.
+  atualize o Cloud Run. A troca já invalida os cookies antigos; rotacionar
+  também `panel-session-secret` reforça a limpeza.
 
 ## Painel web
 
@@ -40,8 +40,8 @@ dados nesse caso. O painel não tem cadastro: sem a senha, a única tela possív
 - Após 5 erros em 10 minutos, a origem é bloqueada temporariamente. O limite é
   por instância do Cloud Run, não global.
 - O cookie é `HttpOnly`, `SameSite=Lax`, `Secure` em HTTPS, `Path=/`, com
-  validade de 30 dias por padrão. A assinatura HMAC-SHA256 impede forjar a
-  sessão sem o `panel-session-secret`.
+  validade de 30 dias por padrão. A assinatura HMAC-SHA256 é derivada da senha
+  e do `panel-session-secret`; trocar qualquer um dos dois invalida os cookies.
 - Todas as respostas do painel têm `Cache-Control: no-store`, política de
   conteúdo restritiva, `X-Frame-Options: DENY` e `Referrer-Policy: no-referrer`.
 - Não há escrita pelo painel: ele apenas lê o resumo e os lançamentos.
@@ -55,7 +55,8 @@ dados nesse caso. O painel não tem cadastro: sem a senha, a única tela possív
 
 1. Crie uma nova versão de `panel-password` com uma senha forte.
 2. Atualize o Cloud Run.
-3. Rotacione `panel-session-secret` para invalidar cookies antigos.
+3. A troca da senha já invalida os cookies; rotacione `panel-session-secret`
+   também se quiser reforçar.
 4. Confira os logs por acessos estranhos. Os logs não mostram valores
    financeiros, mas podem mostrar horários e códigos de resposta.
 
