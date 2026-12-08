@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Ambiente local
+.env
+*.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Testes
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ferramentas
+.ruff_cache/
+
+# SDK gcloud local
+gcp/
+google-cloud-sdk/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Docker
+.dockerignore
+
+# Segredos e credenciais
+.env
+.env.*
+!.env.example
+service-account*.json
+*.pem
+*.key
+token*.txt
+webhook-secret*.txt
