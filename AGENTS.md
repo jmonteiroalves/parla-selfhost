@@ -76,7 +76,7 @@ documentação.
   descreva onde ele costuma ficar. Não repita a mesma frase; tente outras
   palavras.
 - Nunca peça a senha do painel. Se o usuário pedir ajuda com ela, oriente a
-  redefinir no Secret Manager, sem vê-la.
+  criar uma nova senha com segurança, sem vê-la.
 - Não diga “configurar”, “instalar o PWA” ou “abrir o endpoint”. Diga “abrir o
   aplicativo”, “adicionar o atalho na tela” e “abrir o link”.
 
@@ -88,7 +88,7 @@ documentação.
      instalação terminar e confirme que ele conseguiu abrir.
    - Se **sim**: siga para o passo 2.
 2. Peça para abrir a conversa com o bot recém-criado. Se precisar, envie o link
-   `https://t.me/NOME_DO_BOT` (sem inventar o nome: use o username real que o
+   `https://t.me/NOME_DO_BOT` (sem inventar: use o nome de usuário que o
    usuário escolheu).
 3. Peça para tocar em **Começar** ou **Iniciar** e confirmar que o bot respondeu.
 4. Peça para **fixar a conversa no topo**:
@@ -105,7 +105,8 @@ documentação.
 
 1. **Pergunte explicitamente:** **“Seu celular é Android ou iPhone?”** Não dê as
    instruções antes da resposta.
-2. Entregue o link do painel (a URL do Cloud Run). Explique em uma frase: “É o
+2. Entregue o link do painel (o endereço que começa com `https://`). Explique
+   em uma frase: “É o
    seu resumo, protegido por uma senha só sua.” Na primeira abertura, peça para
    digitar a **senha que ele criou durante a instalação**. O celular lembra por
    30 dias; não peça a senha de volta.

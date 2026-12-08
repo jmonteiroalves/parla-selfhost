@@ -261,7 +261,7 @@ link de documentação e não pule nenhuma parte.
 - Se o usuário não achar um botão, peça uma captura de tela ou descreva onde ele
   costuma ficar. Não repita a mesma frase; tente outras palavras.
 - Nunca peça a senha do painel. Se ele tiver perdido a senha, oriente a criar uma
-  nova no Secret Manager, sem que ele a mostre no chat.
+  nova com segurança, sem que ele a mostre no chat.
 
 ### Parte A — Telegram passo a passo no celular
 
@@ -271,7 +271,8 @@ link de documentação e não pule nenhuma parte.
      instalação e confirme que ele abriu.
    - Se **sim**: siga para o passo 2.
 2. Peça para abrir a conversa com o bot recém-criado. Se precisar, envie o link
-   `https://t.me/NOME_DO_BOT`, usando o username real (não invente).
+   `https://t.me/NOME_DO_BOT`, usando o nome de usuário que ele escolheu
+   (não invente).
 3. Peça para tocar em **Começar** ou **Iniciar** e confirmar que o bot respondeu.
 4. Peça para **fixar a conversa no topo**:
    - Android: toque e segure a conversa na lista e escolha **Fixar**.
@@ -287,8 +288,9 @@ link de documentação e não pule nenhuma parte.
 
 1. **Pergunte explicitamente:** **“Seu celular é Android ou iPhone?”** Não dê as
    instruções antes da resposta.
-2. Entregue o link do painel (`$SERVICE_URL`). Explique em uma frase: “É o seu
-   resumo, protegido por uma senha só sua.” Na primeira abertura, peça para
+2. Entregue o link do painel (o endereço que começa com `https://`). Explique
+   em uma frase: “É o seu resumo, protegido por uma senha só sua.” Na primeira
+   abertura, peça para
    digitar a **senha que ele criou na instalação**. O celular lembra por 30 dias;
    não peça a senha de volta.
 3. **Se Android**, um passo por vez:
