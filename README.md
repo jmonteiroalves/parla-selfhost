@@ -108,6 +108,13 @@ Telegram  →  Cloud Run (FastAPI)  →  Gemini 3.1 Flash-Lite
   iPhone, **Safari → Compartilhar → Adicionar à Tela de Início**.
 - O guia da IA conduz essa instalação passo a passo no final.
 
+| Tela de entrada | Painel no celular |
+|---|---|
+| <img src="docs/screenshots/painel-login.png" width="260" alt="Tela de senha do painel"> | <img src="docs/screenshots/painel-mobile.png" width="260" alt="Painel com resumo do mês"> |
+
+Veja mais exemplos, incluindo as mensagens do Telegram, em
+[Exemplos visuais](docs/exemplos.md).
+
 ## Custo e segurança
 
 - Configure um **orçamento com alerta** no GCP (o guia mostra onde). Alerta não
@@ -146,6 +153,7 @@ entregar mensagens. Para testar o classificador sem Telegram, rode os testes.
 
 - [Roteiro para o agente de IA](docs/ai-setup-guide.md)
 - [Painel web pessoal](docs/web-panel.md)
+- [Exemplos visuais do painel e do Telegram](docs/exemplos.md)
 - [Implantação manual](docs/deployment.md)
 - [Arquitetura](docs/architecture.md)
 - [Segurança](docs/security.md)

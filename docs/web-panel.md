@@ -5,6 +5,11 @@ foi feito para **um único dono** e pode ser instalado na tela inicial do celula
 como um aplicativo. Não há cadastro, multi-tenant, painel comercial nem escrita
 de dados pelo navegador.
 
+![Painel no celular](screenshots/painel-mobile.png)
+
+Mais telas, do login ao relatório do Telegram, estão em
+[Exemplos visuais](exemplos.md).
+
 ## O que o painel mostra
 
 - Receitas, despesas e saldo do mês.

@@ -262,6 +262,9 @@ link de documentação e não pule nenhuma parte.
   costuma ficar. Não repita a mesma frase; tente outras palavras.
 - Nunca peça a senha do painel. Se ele tiver perdido a senha, oriente a criar uma
   nova com segurança, sem que ele a mostre no chat.
+- Se o usuário quiser ver antes como fica, as telas de exemplo estão em
+  `docs/exemplos.md`. Use como referência, sem prometer que o nome do bot ou os
+  valores serão iguais.
 
 ### Parte A — Telegram passo a passo no celular
 
