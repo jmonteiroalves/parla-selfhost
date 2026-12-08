@@ -6,7 +6,7 @@ sua própria conta Google Cloud. Você conversa com o bot, ele entende frases co
 assinatura e sem multi-tenant.
 
 > **Custo esperado:** centavos por mês no uso pessoal. Cloud Run e Firestore
-> cabem no nível gratuito; a IA é cobrada por uso (cerca de US$ 0,33 por 1.000
+> cabem no nível gratuito; a IA é cobrada por uso (cerca de US$ 0,38 por 1.000
 > lançamentos no Gemini 3.1 Flash-Lite). O valor real aparece na fatura do GCP.
 
 ## O que você precisa
