@@ -9,7 +9,8 @@ Confira a fatura real e a tabela vigente antes de assumir um valor.
 - ~300 tokens de entrada e ~200 de saída por chamada.
 - `gemini-3.1-flash-lite`: US$ 0,25 por 1M de entrada e US$ 1,50 por 1M de saída.
 - Cloud Run com escala para zero e Firestore no nível gratuito para uso pessoal.
-- Sem BigQuery, dashboard, NAT, Redis ou VM.
+- Sem BigQuery, painel comercial, NAT, Redis ou VM.
+- O painel pessoal é HTML/CSS/JS servido pelo mesmo Cloud Run; não há serviço extra.
 
 ## Custo de IA
 
@@ -37,6 +38,7 @@ Firestore também tem franquia diária de leituras e escritas.
 - Muitas execuções do Cloud Run em um mês atípico.
 - Logs acima da franquia gratuita.
 - Relatório mensal opcional (poucos segundos de job por mês).
+- Abertura do painel no celular (poucos requests por dia, dentro do gratuito).
 - Armazenamento de imagens do Artifact Registry acima do gratuito.
 
 ## Controle

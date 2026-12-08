@@ -11,6 +11,7 @@ dependencies = [
     "google-cloud-firestore>=2.18.0",
     "google-genai>=3.8.0",
     "httpx>=0.28.0",
+    "python-multipart>=0.0.20",
 ]
 
 [project.optional-dependencies]

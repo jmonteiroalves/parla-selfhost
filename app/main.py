@@ -4,6 +4,7 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 from app.ai.classifier import AIClassificador
 from app.config import get_settings
@@ -13,6 +14,9 @@ from app.services.report_service import ReportService
 from app.telegram.bot import TelegramBot
 from app.telegram.handlers import TelegramHandlers
 from app.telegram.webhook import router as webhook_router
+from app.web.auth import LimitadorTentativas
+from app.web.panel import STATIC_DIR
+from app.web.panel import router as panel_router
 
 logger = logging.getLogger(__name__)
 
@@ -32,6 +36,9 @@ async def lifespan(app: FastAPI):
     lancamento_service = LancamentoService(settings, repository, classificador)
     report_service = ReportService(settings, repository)
 
+    app.state.repository = repository
+    app.state.lancamento_service = lancamento_service
+    app.state.report_service = report_service
     app.state.handlers = TelegramHandlers(settings, lancamento_service, report_service)
 
     logger.info("Aplicação inicializada (modelo: %s)", settings.ai_model)
@@ -44,21 +51,22 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title="Parla Selfhost",
         description="Bot Telegram para controle financeiro pessoal via GCP",
-        version="1.0.0",
+        version="1.1.0",
         lifespan=lifespan,
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
     )
 
+    app.state.login_limiter = LimitadorTentativas()
+    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+    app.include_router(panel_router)
     app.include_router(webhook_router)
 
     @app.get("/health")
     async def health_check():
         """Endpoint de health check."""
         return {"status": "ok", "service": "parla-selfhost"}
-
-    @app.get("/")
-    async def root():
-        """Endpoint raiz."""
-        return {"message": "Parla Selfhost", "docs": "/docs"}
 
     return app
 

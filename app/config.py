@@ -41,6 +41,11 @@ class Settings(BaseSettings):
     # Relatório mensal opcional
     report_timezone: str = "America/Sao_Paulo"
 
+    # Painel web pessoal (single-user)
+    panel_password: str = ""
+    panel_session_secret: str = ""
+    panel_session_days: int = 30
+
     # App
     log_level: str = "INFO"
     max_message_length: int = 4096
@@ -69,6 +74,10 @@ class Settings(BaseSettings):
         if not self.telegram_user_id:
             uid = _read_secret_file("telegram-user-id") or "0"
             self.telegram_user_id = int(uid)
+        if not self.panel_password:
+            self.panel_password = _read_secret_file("panel-password") or ""
+        if not self.panel_session_secret:
+            self.panel_session_secret = _read_secret_file("panel-session-secret") or ""
 
 
 @lru_cache

@@ -64,6 +64,45 @@ As consultas usam filtros de igualdade e ordenação em memória justamente para
 não exigir índice composto. Se você adicionar uma consulta nova, teste no
 emulador e crie o índice apenas se necessário.
 
+## O painel diz “ainda não ativado”
+
+O secret `panel-password` não existe, não foi montado no Cloud Run ou tem menos de
+12 caracteres. Confira sem mostrar o valor:
+
+```bash
+gcloud secrets list --project=MEU_PROJETO
+gcloud run services describe parla-selfhost --region=southamerica-east1 \
+  --format='value(spec.template.spec.containers[0].env)' --project=MEU_PROJETO
+```
+
+Crie uma nova versão do secret e atualize o serviço. O bot continua funcionando
+mesmo com o painel desativado.
+
+## O painel recusa a senha
+
+1. Confirme que a senha digitada é a mesma gravada em `panel-password`.
+2. Se necessário, crie uma nova versão do secret e atualize o Cloud Run.
+3. Depois de 5 erros em 10 minutos, espere o bloqueio temporário passar.
+4. Se quiser encerrar sessões antigas, rotacione `panel-session-secret`.
+
+Nunca peça a senha no chat para “testar”; a validação é feita no próprio site.
+
+## O ícone não aparece para instalar
+
+- Android: use o Chrome e procure **Adicionar à tela inicial** ou
+  **Instalar aplicativo** no menu `⋮`.
+- iPhone: precisa ser o Safari. O botão **Compartilhar** é um quadrado com a seta
+  para cima; a opção é **Adicionar à Tela de Início**.
+- Se o site estiver em HTTP local, a instalação pode não aparecer; no Cloud Run
+  ele já é HTTPS.
+
+## O lançamento não aparece no painel
+
+- Confira o mês selecionado no topo do painel.
+- Confira se o `TELEGRAM_USER_ID` é o mesmo usado no Telegram.
+- Abra `/resumo` no bot para confirmar que o lançamento foi registrado.
+- O painel é somente leitura; para corrigir ou apagar, use o Telegram.
+
 ## Windows
 
 - Use PowerShell para `gcloud`.

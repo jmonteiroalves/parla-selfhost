@@ -22,6 +22,11 @@ command -v gcloud >/dev/null || {
   exit 1
 }
 
+command -v openssl >/dev/null || {
+  echo "ERRO: instale o OpenSSL (necessário para a chave de sessão do painel)."
+  exit 1
+}
+
 echo "[1/7] Configurando projeto e APIs..."
 gcloud config set project "$PROJECT_ID" --quiet
 gcloud services enable \
@@ -58,7 +63,7 @@ for role in roles/datastore.user roles/aiplatform.user \
 done
 
 echo "[4/7] Verificando secrets..."
-for secret in telegram-bot-token telegram-webhook-secret telegram-user-id; do
+for secret in telegram-bot-token telegram-webhook-secret telegram-user-id panel-password; do
   if ! gcloud secrets describe "$secret" --project="$PROJECT_ID" >/dev/null 2>&1; then
     echo "ERRO: crie o secret '$secret' antes de continuar."
     echo "Veja docs/ai-setup-guide.md, Etapa 4."
@@ -66,13 +71,27 @@ for secret in telegram-bot-token telegram-webhook-secret telegram-user-id; do
   fi
 done
 
+if ! gcloud secrets describe panel-session-secret --project="$PROJECT_ID" >/dev/null 2>&1; then
+  echo "  Criando panel-session-secret (chave aleatória de sessão)..."
+  openssl rand -hex 32 | gcloud secrets create panel-session-secret \
+    --data-file=- --replication-policy=automatic --project="$PROJECT_ID" --quiet
+fi
+
+PANEL_LEN=$(gcloud secrets versions access latest --secret=panel-password \
+  --project="$PROJECT_ID" --format='get(payload.data)' | base64 -d | tr -d '\n' | wc -c)
+if [[ "$PANEL_LEN" -lt 12 ]]; then
+  echo "ERRO: a senha do painel precisa ter pelo menos 12 caracteres."
+  echo "Crie uma nova versão de panel-password e rode o deploy de novo."
+  exit 1
+fi
+
 echo "[5/7] Publicando Cloud Run..."
 gcloud run deploy "$SERVICE" \
   --source . \
   --region="$REGION" \
   --service-account="$SA_EMAIL" \
   --allow-unauthenticated \
-  --set-secrets="TELEGRAM_BOT_TOKEN=telegram-bot-token:latest,TELEGRAM_WEBHOOK_SECRET=telegram-webhook-secret:latest,TELEGRAM_USER_ID=telegram-user-id:latest" \
+  --set-secrets="TELEGRAM_BOT_TOKEN=telegram-bot-token:latest,TELEGRAM_WEBHOOK_SECRET=telegram-webhook-secret:latest,TELEGRAM_USER_ID=telegram-user-id:latest,PANEL_PASSWORD=panel-password:latest,PANEL_SESSION_SECRET=panel-session-secret:latest" \
   --set-env-vars="GOOGLE_CLOUD_PROJECT=${PROJECT_ID},AI_MODEL=gemini-3.1-flash-lite,AI_REGION=global" \
   --min-instances=0 \
   --max-instances=3 \
@@ -145,6 +164,8 @@ fi
 echo
 echo "Pronto."
 echo "URL: ${SERVICE_URL}"
+echo "Painel: ${SERVICE_URL}/painel (senha pessoal definida por você)"
 echo "Health: ${SERVICE_URL}/health"
 echo "Teste no Telegram: envie /start e depois 'Gastei R\$ 25 no almoço'."
+echo "Depois conduza o Tour de Configuração e Uso (docs/ai-setup-guide.md, Etapa 8)."
 echo "Configure um orçamento em https://console.cloud.google.com/billing/budgets"

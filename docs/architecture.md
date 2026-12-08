@@ -3,17 +3,18 @@
 ## Visão geral
 
 ```text
-Telegram
-   │  HTTPS + secret token
-   ▼
-Cloud Run (FastAPI)
-   │  valida o secret e o TELEGRAM_USER_ID
+Telegram                         Celular / navegador
+   │  HTTPS + secret token              │  HTTPS + senha pessoal
+   ▼                                    ▼
+        Cloud Run (FastAPI, um serviço)
+   │  valida o segredo, o dono e a sessão
    ├──► Firestore Native (lançamentos)
-   └──► Vertex AI / gemini-3.1-flash-lite (classificação)
+   ├──► Vertex AI / gemini-3.1-flash-lite (classificação)
+   └──► HTML/CSS/JS do painel pessoal (PWA)
 ```
 
-Um único dono, um único bot e uma única coleção. O Cloud Run escala para zero
-quando ninguém está usando.
+Um único dono, um único bot, um painel pessoal e uma única coleção. O Cloud Run
+escala para zero quando ninguém está usando.
 
 ## Componentes
 
@@ -25,6 +26,9 @@ quando ninguém está usando.
 | `app/domain/` | Modelos, categorias, períodos e regras de cálculo |
 | `app/services/` | Casos de uso de lançamento e relatórios |
 | `app/repositories/` | Acesso ao Firestore |
+| `app/web/auth.py` | Senha, cookie assinado e limite de tentativas |
+| `app/web/panel.py` | Rotas, HTML do painel, manifesto e service worker |
+| `app/web/static/` | CSS, JavaScript, ícones e service worker |
 | `app/jobs/relatorio_mensal.py` | Job opcional do resumo mensal |
 
 ## Modelo de dados
@@ -49,19 +53,41 @@ Coleção `lancamentos`, um documento por lançamento:
 }
 ```
 
-`user_id` é o ID do único dono autorizado. Não é multi-tenant: o bot recusa
-qualquer outro Telegram antes de ler ou gravar.
+`user_id` é o ID do único dono autorizado. Não é multi-tenant: o bot e o painel
+recusam qualquer outro usuário antes de ler ou gravar.
+
+## Fluxo do painel
+
+```text
+GET /painel
+   │
+   ├─ sem senha configurada ──► “Painel ainda não ativado” (503)
+   ├─ sem cookie válido ──────► formulário de senha
+   └─ cookie válido
+          │
+          ├─ ReportService.resumo_mensal(user_id, mês)
+          ├─ repositório.listar_por_mes(user_id, mês)
+          └─ HTML com resumo, barras e lançamentos (sem cache)
+```
+
+O cookie é `HttpOnly`, assinado com HMAC-SHA256 e validado sem consultar o banco.
+O painel não tem rotas de escrita.
 
 ## Decisões
 
-- **Single-user:** `TELEGRAM_USER_ID` é a única identidade. Não há cadastro web.
+- **Single-user:** `TELEGRAM_USER_ID` é a única identidade. Não há cadastro web
+  nem seletor de conta.
 - **Firestore Native:** sem servidor de banco, escala para zero e cabe no uso
   pessoal.
 - **Cloud Run com concorrência 1:** evita duas execuções concorrentes do mesmo
   update e mantém o comportamento previsível.
 - **Vertex `global`:** o modelo 3.1 Flash-Lite responde nesse endpoint; o host
   regional testado retornou 404.
-- **Sem BigQuery, dashboard ou PWA:** menos peças, menos custo. O Telegram é a
-  interface.
+- **Painel no mesmo serviço:** HTML/CSS/JS servidos pelo FastAPI, sem outro
+  deploy, banco ou CDN. O custo adicional é desprezível.
+- **Senha pessoal em vez de login social:** menos peças, sem Firebase Auth e sem
+  multi-tenant. A sessão assinada dispensa tabela de sessões.
+- **PWA sem cache de dados:** o service worker guarda só o “casco” visual; o
+  resumo sempre vem da rede e nunca fica no aparelho.
 - **Relatório mensal opcional:** um Cloud Run Job + Scheduler no dia 5; pode ser
   omitido para custo ainda menor.
